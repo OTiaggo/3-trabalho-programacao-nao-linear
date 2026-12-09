@@ -10,7 +10,7 @@ Este repositório reúne o **Terceiro Projeto Computacional — Métodos de otim
 - **Atribuição:** [saída do sorteio](fontes/atribuicoes/atribuicoes.txt). Use o resultado fornecido para as duas matrículas, sem repetir o sorteio. A linha sobre duas modelagens práticas pertence à saída do sorteio do primeiro projeto. Os entregáveis atuais são os da seção 6 do PDF.
 - **Referência de organização:** o Trabalho 2 serviu de modelo para a estrutura de pastas e os registros de auditoria.
 
-O enunciado e as atribuições estão organizados e os registros de auditoria foram iniciados. A implementação, os experimentos, o relatório e a matriz de contribuições estão pendentes. Atualize o andamento somente com evidências e mantenha os caminhos do repositório coerentes com o README e o Manual de Uso.
+Os dois métodos próprios, o benchmark SLSQP e a validação estão implementados. A matriz de 40 ensaios principais e 25 adicionais foi executada. As trajetórias e a verificação estão em `resultados/` e o relatório com Manual de Uso, gráficos e auditoria em `output/pdf/relatorio_trabalho3.pdf`. A matriz CReDiT aguarda a declaração da dupla sobre a liderança por problema e as tarefas efetivamente realizadas. Atualize o andamento somente com evidências e mantenha os caminhos coerentes com o README e o Manual de Uso.
 
 ### Estrutura do repositório
 
@@ -55,7 +55,7 @@ $$g_1(x)=x_1^2+x_2^2-2\leq0,\qquad g_2(x)=0{,}2-x_1\leq0.$$
 
 A transcrição segue o denominador $2x_1$ impresso na p. 7. O domínio exclui $x_1=0$ e $x_2=0$. Verifique domínio e viabilidade separadamente, inclusive em pontos de tentativa da minimização interna. Preserve esse objetivo ao documentar qualquer tratamento numérico de avaliações singulares.
 
-**Divergência no ponto B.** A regra geral pede $B=-A$, mas o catálogo escreve $(2{,}5;2{,}5)$ e o qualifica como “positivo viável”. Nesse ponto, $g_1(B)=10{,}5>0$. Para a matriz principal, use provisoriamente o ponto B específico da p. 7 e registre a inviabilidade inicial. Se for testado, registre o reflexo $(-0{,}5;-0{,}5)$ como ensaio adicional identificado. Uma orientação posterior do professor prevalece sobre essa leitura.
+**Divergência no ponto B.** A regra geral pede $B=-A$, mas o catálogo escreve $(2{,}5;2{,}5)$ e o qualifica como “positivo viável”. Nesse ponto, $g_1(B)=10{,}5>0$. A matriz principal usa o ponto B específico da p. 7 e registra a inviabilidade inicial. O reflexo $(-0{,}5;-0{,}5)$ foi testado como partida adicional D. Uma orientação posterior do professor prevalece sobre essa leitura.
 
 ### TP 9 (G2)
 

@@ -1,0 +1,30 @@
+{
+  "x_callback": [
+    -344.0333333333332,
+    60.93333333333328,
+    -121.09999999999997,
+    146.8666666666666
+  ],
+  "derivada_no_limite_eta": 3473122740754.635,
+  "solucao_analitica": [
+    -458338377.5182907,
+    0.0
+  ],
+  "antes": {
+    "estimativa": [
+      -458338377.51829076,
+      2.999471331033312e-15
+    ],
+    "otimalidade_trf": 0.01041753209005337,
+    "avisos": [
+      "invalid value encountered in multiply"
+    ]
+  },
+  "depois": {
+    "estimativa": [
+      -458338377.51829064,
+      0.0
+    ],
+    "avisos": []
+  }
+}
