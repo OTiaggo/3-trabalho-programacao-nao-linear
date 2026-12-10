@@ -1,0 +1,531 @@
+\documentclass[12pt,a4paper,oneside]{article}
+\usepackage[brazil]{babel}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage[left=3cm,top=3cm,right=2cm,bottom=2cm,headheight=12pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx}
+\usepackage{graphicx,float,caption}
+\usepackage{fancyhdr,indentfirst,setspace,titlesec}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{xurl}
+
+\hypersetup{
+  pdftitle={Terceiro projeto computacional: métodos de otimização restrita},
+  pdfauthor={Tiago Oliveira Lima e Noberto Frota Oliveira Nogueira},
+  pdfsubject={Programação Não Linear -- Universidade Federal do Ceará}
+}
+\graphicspath{{../../resultados/graficos/}{./graficos/}{./resultados/graficos/}}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\fancyhf{}
+\fancyhead[R]{\fontsize{10}{12}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{0pt}{1.5\baselineskip}
+\titlespacing{\subsection}{0pt}{\baselineskip}{0.6\baselineskip}
+\DeclareCaptionLabelSeparator{ufc}{\enspace\textendash\enspace}
+\captionsetup{font={footnotesize,singlespacing},labelsep=ufc,position=top,
+              justification=justified,singlelinecheck=false}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\fonte}[1]{\par\vspace{3pt}{\raggedright\footnotesize\noindent Fonte: #1\par}}
+\newcommand{\nota}[1]{\par{\raggedright\footnotesize\noindent #1\par}}
+\newcommand{\tituloRelatorio}{TERCEIRO PROJETO COMPUTACIONAL: MÉTODOS DE OTIMIZAÇÃO RESTRITA}
+\newcommand{\autores}{TIAGO OLIVEIRA LIMA\\NOBERTO FROTA OLIVEIRA NOGUEIRA}
+\newcommand{\secaoSemNumero}[2]{%
+  \clearpage\phantomsection\addcontentsline{toc}{section}{#2}%
+  \section*{\centering #1}}
+\newcommand{\painel}[3]{%
+  \begingroup
+  \setlength{\intextsep}{5pt}
+  \captionsetup{skip=4pt}
+  \begin{figure}[H]\setstretch{1}
+  \caption{Trajetória, viabilidade e condicionamento no TP #1}
+  \label{fig:tp#1}
+  \centering\includegraphics[width=.82\linewidth]{TP#1.png}\par
+  \fonte{Resultados dos experimentos computacionais (2026).}
+  \nota{#2}
+  \end{figure}
+  \begin{table}[H]\setstretch{1}
+  \caption{Resultados das partidas A e B no TP #1}
+  \label{tab:tp#1}
+  \centering\small
+  \begin{tabular}{@{}llrrrrrr@{}}
+  \toprule
+  Partida & Método & $k$/nit & $N_f$ & $f(x)$ & $r(x)$ & $\|\nabla_x L\|_2$ & $\max|\eta_i g_i|$\\
+  \midrule
+  #3
+  \bottomrule
+  \end{tabular}\par
+  \fonte{Resultados dos experimentos computacionais (2026).}
+  \end{table}
+  \endgroup}
+
+\input{tabelas_resultados.tex}
+
+\begin{document}
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
+\begin{center}
+  \bfseries
+  UNIVERSIDADE FEDERAL DO CEARÁ\\
+  BACHARELADO EM CIÊNCIA DE DADOS
+
+  \vspace{2cm}
+  \autores
+
+  \vfill
+  \tituloRelatorio
+
+  \vfill
+  FORTALEZA\\2026
+\end{center}
+\clearpage
+\setcounter{page}{1}
+\begin{center}
+  \autores
+
+  \vspace{3cm}
+  \tituloRelatorio
+\end{center}
+\vspace{1.5cm}
+\noindent\hspace*{8cm}\begin{minipage}{\dimexpr\linewidth-8cm\relax}
+  \begin{singlespace}
+  Relatório apresentado à disciplina de Programação Não Linear do Bacharelado
+  em Ciência de Dados da Universidade Federal do Ceará.
+
+  \medskip
+  Professor: Ricardo Coelho.
+
+  \smallskip
+  Matrículas: 564988 e 568044.
+  \end{singlespace}
+\end{minipage}
+\vfill
+\begin{center}FORTALEZA\\2026\end{center}
+\clearpage
+
+\section*{\centering RESUMO}
+\noindent
+Este relatório compara a penalidade quadrática exterior e o Lagrangeano aumentado
+na resolução de quatro problemas de otimização restrita. A penalidade exterior
+foi executada com três fatores de crescimento do peso: 2, 10 e 50. Os métodos
+próprios usaram BFGS com busca de Goldstein nos subproblemas e foram comparados
+ao SLSQP. Foram realizados 40 ensaios principais, com duas partidas por problema
+e configuração, além de 25 ensaios de robustez. Todos os ensaios atingiram os
+limiares prescritos de viabilidade e estacionariedade. O fator 50 reduziu o número
+de laços externos e o custo acumulado em avaliações em comparação ao fator 2,
+enquanto o condicionamento variou conforme o problema. Um ensaio adicional
+com Lagrangeano aumentado mostrou que esses limiares podem ser satisfeitos
+mesmo com resíduo de complementaridade elevado.
+
+\medskip\noindent\textbf{Palavras-chave:} otimização restrita; penalidade exterior;
+Lagrangeano aumentado; condicionamento; SLSQP.
+\clearpage
+\renewcommand{\contentsname}{\centering SUMÁRIO}
+\tableofcontents
+\clearpage
+\pagestyle{fancy}
+\hypersetup{pageanchor=true}
+
+\section{INTRODUÇÃO}
+
+O terceiro projeto computacional de Programação Não Linear propõe comparar
+métodos próprios de otimização restrita com um solver profissional (Coelho,
+2026). Considera-se o problema de minimizar $f(x)$ sujeito às igualdades
+$h_j(x)=0$ e às desigualdades $g_i(x)\leq 0$. O estudo acompanha as trajetórias,
+a redução da violação e a evolução do condicionamento dos subproblemas.
+
+Para a dupla, a matriz principal combina quatro problemas, duas partidas
+e cinco configurações: penalidade exterior com $\gamma=2$, 10 ou 50,
+Lagrangeano aumentado (LA) e SLSQP. Cada uma das 40 combinações foi executada
+de forma independente. Os 25 ensaios adicionais avaliam a sensibilidade a
+outros pontos iniciais.
+
+\subsection{Modelos e pontos de partida}
+
+A Tabela~\ref{tab:pontos} apresenta as partidas do enunciado. Nos TPs 3, 9 e
+16, $B=-A$. No TP 14 foi usado o ponto B que consta na descrição específica
+do problema. A reflexão literal foi avaliada separadamente como partida D.
+
+\begin{table}[H]\begin{singlespace}
+  \caption{Problemas atribuídos e pontos iniciais}
+  \label{tab:pontos}
+  \centering\small
+  \begin{tabular}{@{}lllrr@{}}
+  \toprule
+  Problema & Grupo & Restrições & A & B\\
+  \midrule
+  TP 3  & G1 & Igualdades    & $(1;1;1)$            & $(-1;-1;-1)$\\
+  TP 14 & G2 & Desigualdades & $(0{,}5;0{,}5)$      & $(2{,}5;2{,}5)$\\
+  TP 9  & G2 & Desigualdades & $(-1{,}2;1)$         & $(1{,}2;-1)$\\
+  TP 16 & G3 & Mistas        & $(3;-1;0;1)$         & $(-3;1;0;-1)$\\
+  \bottomrule
+  \end{tabular}\par
+  \fonte{Coelho (2026, p. 6--8) e atribuições da dupla.}
+\end{singlespace}\end{table}
+
+\clearpage
+\section{METODOLOGIA}
+
+\subsection{Formulação dos problemas}
+
+\noindent\textbf{TP 3.} O objetivo quadrático e as duas igualdades são
+\begin{align*}
+  f_3(x) &= x_1^2+2x_2^2+3x_3^2-2x_1x_2,\\
+  h_1(x) &= x_1+x_2+x_3-3=0,\qquad h_2(x)=x_1-x_2=0.
+\end{align*}
+
+\noindent\textbf{TP 14.} Usa-se o denominador $2x_1$ impresso no enunciado.
+O domínio exclui os eixos, isto é, $x_1x_2\ne0$.
+\begin{align*}
+  f_{14}(x) &= 0{,}1\left(12+x_1^2+\frac{1+x_2^2}{2x_1}
+                         +\frac{x_1^2x_2^2+100}{x_1^4x_2^4}\right),\\
+  g_1(x) &= x_1^2+x_2^2-2\leq 0,\qquad g_2(x)=0{,}2-x_1\leq 0.
+\end{align*}
+
+\noindent\textbf{TP 9.} O vale estreito do objetivo é cortado pelas
+fronteiras do disco e da parábola.
+\begin{align*}
+  f_9(x) &= 1000(x_2-x_1^2)^2+(1-x_1)^2,\\
+  g_1(x) &= x_1^2+x_2^2-1\leq 0,\qquad g_2(x)=x_1^2-x_2\leq 0.
+\end{align*}
+
+\noindent\textbf{TP 16.} Em quatro dimensões, as restrições são mistas.
+\begin{align*}
+  f_{16}(x) &= (x_1+10x_2)^2+5(x_3-x_4)^2+(x_2-2x_3)^4+10(x_1-x_4)^4,\\
+  h_1(x) &= x_1+2x_2+3x_3+4x_4-2=0,\qquad g_1(x)=x_1^2+x_2^2-1\leq 0.
+\end{align*}
+
+\subsection{Penalidade quadrática exterior}
+
+O método resolve uma sequência de subproblemas que penalizam igualdades
+e desigualdades violadas. Para cada peso $\mu_k$,
+\begin{equation}
+  P(x;\mu_k)=f(x)+\frac{\mu_k}{2}
+  \left(\sum_j h_j(x)^2 + \sum_i [\max\{0,g_i(x)\}]^2\right).
+  \label{eq:penalidade}
+\end{equation}
+Em cada regime, $\mu_0=1$ e $\mu_{k+1}=\gamma\mu_k$. A minimização interna
+parte do último ponto aceito. Após resolver o subproblema, os multiplicadores
+estimados são $\lambda_j=\mu_k h_j(x_{k+1})$ e
+$\eta_i=\mu_k\max\{0,g_i(x_{k+1})\}$.
+
+\subsection{Lagrangeano aumentado}
+
+Para $\lambda$ livre, $\eta\geq 0$ e $\rho>0$, o subproblema minimiza
+\begin{equation}
+  L_A(x,\lambda,\eta;\rho)
+  = f(x)+\lambda^{\mathsf T}h(x)+\frac{\rho}{2}\|h(x)\|_2^2
+    +\frac{\|\max(0,\eta+\rho g(x))\|_2^2-\|\eta\|_2^2}{2\rho},
+  \label{eq:lagrangeano}
+\end{equation}
+com máximo componente a componente. Inicializam-se $\lambda=\eta=0$ e
+$\rho=1$. No ponto obtido, atualizam-se
+\begin{align*}
+  \lambda^{k+1} &= \lambda^k+\rho_k h(x_{k+1}),\\
+  \eta^{k+1} &= \max(0,\eta^k+\rho_k g(x_{k+1})).
+\end{align*}
+O peso é multiplicado por 10 se $r(x_{k+1})>0{,}25\,r(x_k)$ e permanece
+constante nos demais casos. A desigualdade impressa exige uma redução de
+75\% para manter o peso, enquanto o texto da mesma passagem menciona
+25\%. A implementação segue a fórmula de Coelho (2026, p. 3).
+
+\subsection{Resolvedores e critérios de validação}
+
+Os dois métodos usam BFGS do Trabalho 2 com atualização da inversa da
+Hessiana, inicializada com a identidade, e salvaguarda de curvatura.
+A busca de Goldstein do Trabalho 1 usa $c=0{,}1$, passo inicial 1
+e limite de 100 tentativas. A tolerância para a norma do gradiente
+interno é $5\times10^{-5}$, com limite de 500 passos.
+
+O SLSQP do SciPy recebe as Jacobianas analíticas e as desigualdades com
+sinal invertido para seguir a convenção $-g\geq0$ da rotina. Os parâmetros
+são \texttt{ftol} igual a $10^{-12}$ e limite de 1.000 iterações. Para
+medir o resíduo de estacionariedade nos pontos registrados pelo SLSQP,
+ajustam-se os multiplicadores por mínimos quadrados com $\lambda$ livre e
+$\eta_i\geq0$ se $g_i\geq-10^{-5}$. As demais componentes de $\eta$ ficam em zero.
+
+Para os métodos próprios, os dois limiares de parada devem ser satisfeitos
+conjuntamente:
+\begin{equation}
+  r(x)=\max\bigl(\{0\}\cup\{|h_j(x)|\}_j\cup\{g_i(x)\}_i\bigr)
+      \leq 10^{-5},\qquad
+  \|\nabla_x L(x,\lambda,\eta)\|_2\leq 10^{-4},
+  \label{eq:parada}
+\end{equation}
+em que $L=f+\lambda^\mathsf{T}h+\eta^\mathsf{T}g$. O limite é de 35
+iterações externas. O benchmark preserva seu critério nativo e é confrontado
+com os mesmos limiares. O resíduo de complementaridade,
+$\max_i|\eta_i g_i(x)|$, é medido separadamente e vale zero nos problemas
+sem desigualdades. A verificação reproduz os resíduos a partir das
+trajetórias gravadas e compara as derivadas analíticas com diferenças centrais.
+
+\clearpage
+\section{RESULTADOS E DISCUSSÃO}
+
+\subsection{TP 3: restrições de igualdade}
+
+Substituir $x_1=x_2=t$ e $x_3=3-2t$ reduz o objetivo a
+$t^2+3(3-2t)^2$. O mínimo ocorre em $t=18/13$, $x_3=3/13$, com
+$f=27/13$. A Figura~\ref{fig:tp3} e a Tabela~\ref{tab:tp3}
+mostram que A começa viável e se afasta temporariamente da reta
+factível durante a penalização. O crescimento do peso aumenta a
+rigidez na direção normal.
+
+\painel{3}{A projeção G.1 usa o corte \(x_3=3/13\).}{\linhasTPTres}
+
+\clearpage
+\subsection{TP 14: desigualdades e singularidade do objetivo}
+
+As partidas A e B terminaram próximas de $(1;1)$, com a fronteira
+circular ativa e folga em $x_1\geq0{,}2$. Embora a p. 7 do enunciado
+descreva B como viável, $r(B)=10{,}5$. O SLSQP usou 17 avaliações do
+objetivo em A e 34 em B. A Figura~\ref{fig:tp14} mostra a aproximação
+à fronteira e a Tabela~\ref{tab:tp14} resume as cinco configurações.
+
+\painel{14}{O disco e a reta \(x_1=0{,}2\) delimitam a região viável.}{\linhasTPQuatorze}
+
+\clearpage
+\subsection{TP 9: vale estreito e fronteiras ativas}
+
+Das duas desigualdades segue que $|x_1|\leq\sqrt{t}$, onde
+$t=(\sqrt{5}-1)/2$. No ponto $(\sqrt t;t)$, a primeira parcela do
+objetivo é zero e $(1-x_1)^2$ atinge seu menor valor viável.
+As duas fronteiras ficam ativas. A Figura~\ref{fig:tp9} e a
+Tabela~\ref{tab:tp9} mostram que as partidas chegam à mesma região
+apesar da diferença no custo do SLSQP.
+
+\painel{9}{As duas fronteiras tracejadas se encontram na solução de referência.}{\linhasTPNove}
+
+\clearpage
+\subsection{TP 16: restrições mistas em quatro dimensões}
+
+As potências pares são convexas e as quatro formas lineares independentes
+tornam a soma estritamente convexa. O ponto de referência
+$(0{,}36823;-0{,}03374;0{,}21542;0{,}26325)$ satisfaz a igualdade
+na precisão do solver e deixa a desigualdade inativa. O SLSQP de A passa por uma
+tentativa muito inviável. As aproximações finais dos métodos próprios
+ficam próximas da referência numérica, conforme a Figura~\ref{fig:tp16}
+e a Tabela~\ref{tab:tp16}.
+
+\painel{16}{Corte G.1 em \(x_3=0{,}2\) e \(x_4=0{,}4\). A viabilidade é avaliada no espaço completo.}{\linhasTPDezesseis}
+
+\clearpage
+\subsection{Comparação das taxas e robustez}
+
+Nas oito combinações problema--partida, $\gamma=50$ precisou de menos
+laços externos e menos avaliações acumuladas de subproblema do que
+$\gamma=2$. O pico de condicionamento aumentou em TP 3 e TP 16,
+enquanto em TP 9 e TP 14 o pico de $\gamma=50$ ficou abaixo do de
+$\gamma=2$. Os regimes visitam pontos distintos e terminam com pesos
+distintos. O maior valor observado ficou abaixo de $10^8$.
+
+\begin{table}[H]\begin{singlespace}
+  \caption{Iterações externas e maior condicionamento na partida A}
+  \label{tab:comparacao}
+  \centering\small
+  \begin{tabular}{@{}lrrr rrr@{}}
+  \toprule
+   & \multicolumn{3}{c}{Iterações externas} & \multicolumn{3}{c}{Maior \(\kappa\)}\\
+  \cmidrule(lr){2-4}\cmidrule(l){5-7}
+   Problema & $\gamma=2$ & $\gamma=10$ & $\gamma=50$ & $\gamma=2$ & $\gamma=10$ & $\gamma=50$\\
+  \midrule
+  \linhasComparacao
+  \bottomrule
+  \end{tabular}\par
+  \fonte{Resultados dos experimentos computacionais (2026).}
+\end{singlespace}\end{table}
+
+O LA levou de 6 a 10 laços na matriz principal e usou menos avaliações
+de subproblema do que $\gamma=2$ nas oito partidas. O SLSQP retornou
+sucesso nativo em todos os casos principais, com 2 a 37 iterações e 3 a
+50 avaliações do objetivo. Nas tabelas, $k$/nit designa a contagem
+externa dos métodos próprios ou a contagem nativa do SLSQP. A coluna
+$N_f$ conta chamadas ao valor do subproblema ou ao objetivo do SLSQP,
+de acordo com a configuração.
+
+\subsection{Leitura dos gráficos}
+
+G.1 exibe curvas de nível em cinza, igualdades em linha contínua
+azul-escura e desigualdades tracejadas em roxo. O ponto preto marca a
+partida e a cruz colorida marca a chegada. G.2 marca a violação zero com
+triângulos em $10^{-16}$. G.3 avalia o condicionamento no ponto de
+entrada $x_k$ com o peso $\mu_k$. Quando a Hessiana é definida positiva,
+$\kappa=\lambda_{\max}/\lambda_{\min}$. Diamantes indicam a razão entre
+valores singulares para Hessianas sem definição positiva. Quadrados
+indicam singularidade numérica e cruzes, transição sem Hessiana clássica.
+
+\subsection{Partidas adicionais}
+
+Testaram-se as partidas C em $(0;0;0)$ no TP 3, $(0{,}5;-0{,}5)$ no TP
+14, $(0;0)$ no TP 9 e $(0;0;0;0{,}5)$ no TP 16. O TP 14 também
+recebeu a reflexão D, $(-0{,}5;-0{,}5)$. Os TPs 3, 9 e 16 chegaram à
+mesma região encontrada nas partidas principais. No TP 14, C e D
+exploraram a região refletida em $x_2$, simetria do objetivo e das
+restrições. Na partida D, o LA atingiu $r=0$ e
+$\|\nabla_xL\|_2\approx4{,}2\times10^{-5}$, mas apresentou
+$f\approx11{,}55056$ e complementaridade de aproximadamente $0{,}051$.
+O critério da Equação~\eqref{eq:parada} explica o encerramento antes da
+aproximação mais estreita à fronteira observada nas três penalidades
+e no SLSQP.
+
+\clearpage
+\section{CONCLUSÃO}
+
+Todas as configurações atingiram os limiares comuns nos 40 ensaios
+principais e nos 25 adicionais. Na matriz
+principal, as soluções ficaram próximas das referências analíticas
+ou do SLSQP. A taxa agressiva reduziu o custo acumulado em relação à
+taxa lenta, com efeitos diferentes sobre o condicionamento conforme
+o problema. O caso adicional do TP 14 mostrou a importância de
+monitorar a complementaridade ao interpretar o status de parada do
+Lagrangeano aumentado.
+
+\secaoSemNumero{REFERÊNCIAS}{REFERÊNCIAS}
+\begin{singlespace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+COELHO, Ricardo. \textbf{Terceiro projeto computacional: métodos de otimização
+restrita}. Fortaleza: Universidade Federal do Ceará, 2026. Enunciado da
+disciplina de Programação Não Linear.
+
+UNIVERSIDADE FEDERAL DO CEARÁ. Biblioteca Universitária. Comissão de
+Normalização. \textbf{Guia de normalização de trabalhos acadêmicos da
+Universidade Federal do Ceará}. Fortaleza: UFC, 2022. Disponível em:
+\href{https://biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf}
+{\nolinkurl{biblioteca.ufc.br/wp-content/uploads/2022/05/guianormalizacaotrabalhosacademicos-17.05.2022.pdf}}.
+Acesso em: 9 dez. 2026.
+\end{singlespace}
+
+\secaoSemNumero{APÊNDICE A -- MANUAL DE USO}{APÊNDICE A -- MANUAL DE USO}
+
+Execute os comandos a partir da raiz do repositório. O ambiente foi
+verificado com Python 3.14.10, NumPy 2.5.5 e SciPy 1.18.1.
+As dependências estão registradas em \path{requirements.txt}.
+
+\begin{singlespace}\small
+\begin{verbatim}
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -X utf8 codigo/rodar_experimentos.py
+.venv/Scripts/python -X utf8 codigo/verificar_entrega.py
+.venv/Scripts/python -X utf8 codigo/graficos.py
+.venv/Scripts/python -X utf8 codigo/preparar_entrega.py
+\end{verbatim}
+\end{singlespace}
+
+Em Linux ou macOS, use \path{.venv/bin/python}. A última etapa compila
+este relatório com Tectonic ou pdfLaTeX. O argumento
+\texttt{--compilador} aceita o caminho do executável.
+
+Os objetivos, as restrições e os pontos iniciais ficam em
+\path{codigo/problemas.py}. A classe \texttt{Parametros}, em
+\path{codigo/otimizacao.py}, centraliza tolerâncias e limites.
+Para executar uma única combinação, use os filtros
+\texttt{--problema TP14 --partida B --metodo LA} ao chamar
+\path{codigo/rodar_experimentos.py}. As configurações possíveis são
+\texttt{P2}, \texttt{P10}, \texttt{P50}, \texttt{LA} e \texttt{SLSQP}.
+As saídas filtradas vão por padrão para \path{resultados/consulta/}.
+Use \texttt{--saida} para escolher outro diretório.
+
+\begin{table}[H]\begin{singlespace}
+  \caption{Arquivos gerados em \texttt{resultados/}}
+  \centering\small
+  \begin{tabularx}{\linewidth}{@{}p{.33\linewidth}L@{}}
+  \toprule
+  Arquivo & Conteúdo\\
+  \midrule
+  \path{resumo.csv}, \path{resumo.json} & Ponto final, objetivo, resíduos, iterações, custo e status por ensaio.\\
+  \path{trajetorias.json} & Sequências completas, pesos, multiplicadores e métricas.\\
+  \path{graficos/TP*.png} & Painéis G.1, G.2 e G.3 separados por problema.\\
+  \path{verificacao.json}, \path{auditoria/E001.json} & Evidências de validação e reprodução da correção.\\
+  \bottomrule
+  \end{tabularx}\par
+  \fonte{Arquivos da execução computacional (2026).}
+\end{singlespace}\end{table}
+
+O status \texttt{tolerancias} indica satisfação conjunta dos dois
+limiares. O status \path{limite_externo} indica o teto de 35 iterações.
+O JSON preserva os motivos de parada internos, o status nativo do
+SLSQP e o resíduo de complementaridade.
+
+\secaoSemNumero{APÊNDICE B -- MATRIZ CReDiT}{APÊNDICE B -- MATRIZ CReDiT}
+
+\subsection*{Matriz de responsabilidades}
+
+Na divisão acordada, cada integrante liderará a formulação, os testes
+e a análise de dois problemas, com 20 ensaios principais por pessoa.
+
+\begin{table}[H]\begin{singlespace}
+  \caption{Distribuição acordada de responsabilidades}
+  \centering\small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\linewidth}{@{}p{.23\linewidth}LL@{}}
+  \toprule
+  Papel CReDiT & Tiago Oliveira Lima (564988) & Noberto Frota Oliveira Nogueira (568044)\\
+  \midrule
+  Metodologia & Liderar os TPs 3 e 14 e conferir as igualdades do TP 3 e o ponto B do TP 14.
+    & Liderar os TPs 9 e 16 e conferir as desigualdades do TP 9 e as restrições mistas do TP 16.\\
+  Validação & Liderar os testes dos TPs 3 e 14, reexecutar A/B e conferir os resíduos e a comparação com SLSQP.
+    & Liderar os testes dos TPs 9 e 16 e fazer as mesmas conferências.\\
+  Análise formal e visualização & Interpretar os gráficos, a solução analítica do TP 3 e o efeito das partidas no TP 14.
+    & Interpretar os gráficos, as restrições ativas no TP 9 e o condicionamento no TP 16.\\
+  Redação do rascunho & Complementar a análise dos seus problemas e testar os comandos do manual.
+    & Complementar a análise dos seus problemas e reproduzir o erro E001 e a correção.\\
+  Revisão e edição & Revisar as seções de Noberto e discutir a conclusão em conjunto.
+    & Revisar as seções de Tiago e discutir a conclusão em conjunto.\\
+  \bottomrule
+  \end{tabularx}\par
+  \fonte{Divisão de responsabilidades acordada pela dupla (2026).}
+\end{singlespace}\end{table}
+
+Cada integrante conferirá também as dez execuções da partida C dos
+seus problemas. Nos cinco ensaios da partida D do TP 14, Tiago
+conferirá os resultados numéricos e Noberto revisará a interpretação
+da complementaridade. A confirmação das tarefas concluídas fica para
+o encerramento.
+
+\secaoSemNumero{APÊNDICE C -- AUDITORIA DE IA}{APÊNDICE C -- AUDITORIA DE IA}
+
+\subsection*{Registro de solicitações}
+
+O apoio de IA abrangeu modelagem, código, ensaios e preparação dos
+materiais. Os principais pedidos foram a leitura do enunciado (P001),
+a organização das pastas (P002), a execução do projeto (P003) e a
+preparação da matriz de responsabilidades (P004 e P005). O registro em
+\path{documentacao/auditoria/} detalha o escopo do pedido P003 em quatro
+etapas.
+
+\subsection*{E001 -- Ajuste de multiplicadores no benchmark}
+
+A implementação inicial da IA usou TRF para ajustar $\lambda$ livre
+e $\eta\geq0$. No primeiro ponto intermediário do SLSQP para o TP 16 A,
+em uma tentativa muito inviável, o ajuste gerou um aviso de valor
+inválido e devolveu $\eta\approx3\times10^{-15}$, com medida interna de
+otimalidade de aproximadamente $0{,}0104$.
+
+O ajuste minimiza $\tfrac12\|a\lambda+b\eta-c\|_2^2$, sendo $a$ e $b$
+os gradientes das restrições e $c=-\nabla f$. Na fronteira $\eta=0$,
+$\lambda=a^\mathsf{T}c/(a^\mathsf{T}a)$. Nesse ponto,
+$b^\mathsf{T}(a\lambda-c)\approx3{,}4731\times10^{12}>0$. A
+convexidade certifica o mínimo do ajuste nessa fronteira.
+
+A correção adotou BVLS e verificou o retorno do ajuste. A repetição
+reproduziu $\lambda\approx-4{,}58338\times10^8$ e $\eta=0$ sem
+aviso. Os 65 ensaios foram reexecutados com o diagnóstico corrigido.
+A prova e a reprodução estão em \path{resultados/auditoria/E001.json}
+e na função \path{verificar_e001} de \path{codigo/verificar_entrega.py}.
+
+\end{document}

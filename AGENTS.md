@@ -10,7 +10,7 @@ Este repositório reúne o **Terceiro Projeto Computacional — Métodos de otim
 - **Atribuição:** [saída do sorteio](fontes/atribuicoes/atribuicoes.txt). Use o resultado fornecido para as duas matrículas, sem repetir o sorteio. A linha sobre duas modelagens práticas pertence à saída do sorteio do primeiro projeto. Os entregáveis atuais são os da seção 6 do PDF.
 - **Referência de organização:** o Trabalho 2 serviu de modelo para a estrutura de pastas e os registros de auditoria.
 
-Os dois métodos próprios, o benchmark SLSQP e a validação estão implementados. A matriz de 40 ensaios principais e 25 adicionais foi executada. As trajetórias e a verificação estão em `resultados/` e o relatório com Manual de Uso, gráficos e auditoria em `output/pdf/relatorio_trabalho3.pdf`. A matriz CReDiT aguarda a declaração da dupla sobre a liderança por problema e as tarefas efetivamente realizadas. Atualize o andamento somente com evidências e mantenha os caminhos coerentes com o README e o Manual de Uso.
+Os dois métodos próprios, o benchmark SLSQP e a validação estão implementados. A matriz de 40 ensaios principais e 25 adicionais foi executada. As trajetórias e a verificação estão em `resultados/` e o relatório com Manual de Uso, gráficos e auditoria em `output/pdf/relatorio_trabalho3.pdf`. A matriz CReDiT registra a divisão acordada: Tiago liderará os TPs 3 e 14 e Noberto liderará os TPs 9 e 16. A confirmação das tarefas efetivamente realizadas segue pendente. Atualize o andamento somente com evidências e mantenha os caminhos coerentes com o README e o Manual de Uso.
 
 ### Estrutura do repositório
 
@@ -20,6 +20,7 @@ Siga a organização do Trabalho 2 ao criar e atualizar os arquivos do Trabalho 
 |---|---|
 | `codigo/` | Implementação dos métodos, execução dos experimentos e geração e verificação da entrega. |
 | `documentacao/auditoria/` | Registros de prompts, erros e contribuições da IA. |
+| `documentacao/relatorio/` | Fonte LaTeX do relatório e tabelas geradas a partir dos resultados. |
 | `fontes/` | Enunciado do Trabalho 3 e materiais de referência efetivamente utilizados. |
 | `fontes/atribuicoes/` | Arquivos originais com as atribuições da dupla. |
 | `output/pdf/` | Relatório final em PDF. |
@@ -130,7 +131,7 @@ O máximo inclui zero para acomodar grupos sem igualdades ou sem desigualdades. 
 
 1. **Relatório de experimentos.** Descreva os problemas, métodos, parâmetros e decisões de interpretação. Analise as sequências e resultados para as duas partidas, inclua os gráficos G.1–G.3 e compare os métodos próprios com o solver profissional. Inclua no próprio relatório o **Manual de Uso** com dependências, comandos, entrada de dados, parâmetros e leitura dos resultados e status.
 2. **Código-fonte comentado.** Entregue as implementações dos dois laços externos, as rotinas utilizadas na comparação e os meios de reproduzir a matriz e os gráficos. Verifique a execução a partir da raiz e a correspondência entre as saídas e as tabelas do relatório.
-3. **Matriz de contribuições CReDiT no relatório.** Registre os papéis e tarefas efetivamente realizados por cada integrante. Cada integrante deve liderar a formulação e os testes de pelo menos um dos quatro problemas. A divisão ainda depende de declaração da dupla. Registre o apoio da IA no apêndice de auditoria.
+3. **Matriz de contribuições CReDiT no relatório.** Registre os papéis e tarefas efetivamente realizados por cada integrante. Cada integrante deve liderar a formulação e os testes de pelo menos um dos quatro problemas. Use a divisão acordada ao conferir as contribuições no encerramento. Registre o apoio da IA no apêndice de auditoria.
 4. **Apêndice de auditoria de IA no relatório.** Inclua o resumo dos principais prompts e pelo menos um erro real de formulação, derivada ou implementação produzido pela IA neste projeto. Explique como a equipe detectou o erro, como o corrigiu analiticamente e qual evidência verificou a correção.
 
 Durante o desenvolvimento, atualize os registros abaixo, seguindo a prática do modelo.

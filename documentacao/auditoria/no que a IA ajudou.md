@@ -1,6 +1,4 @@
 # Contribuições da IA
 
-- **P001.** Leitura do enunciado e das atribuições, redação inicial do `AGENTS.md` e registro das divergências que afetam os experimentos.
-- **P002.** Organização das pastas, atualização dos caminhos no `AGENTS.md` e abertura dos registros de auditoria.
-- **P003.** Transcrição da modelagem, derivação das expressões, adaptação do BFGS com Goldstein, implementação dos laços externos, execução dos ensaios, verificação, preparação dos gráficos e redação do relatório. A revisão do benchmark identificou e corrigiu o incidente E001.
-- **P004.** Preparação dos campos para declaração de contribuições na matriz CReDiT.
+- **Organização do projeto (P001–P002).** Apoio à leitura do enunciado, ao registro das decisões e à organização do repositório.
+- **Desenvolvimento e entrega (P003).** Apoio na modelagem, no código, na execução e verificação dos ensaios e na preparação dos gráficos e do relatório. O [registro E001](auditoria%20critica%20de%20erros.md) documenta a correção identificada na revisão do benchmark.
