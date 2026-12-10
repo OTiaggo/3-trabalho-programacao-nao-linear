@@ -31,8 +31,9 @@
 \fancyhead[R]{\fontsize{10}{12}\selectfont\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{name=\section,numberless}[block]{\normalfont\normalsize\bfseries\centering}{}{0pt}{}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
-\titlespacing*{\section}{0pt}{0pt}{1.5\baselineskip}
+\titlespacing*{\section}{0pt}{0pt}{\baselineskip}
 \titlespacing{\subsection}{0pt}{\baselineskip}{0.6\baselineskip}
 \DeclareCaptionLabelSeparator{ufc}{\enspace\textendash\enspace}
 \captionsetup{font={footnotesize,singlespacing},labelsep=ufc,position=top,
@@ -45,27 +46,28 @@
 \newcommand{\autores}{TIAGO OLIVEIRA LIMA\\NOBERTO FROTA OLIVEIRA NOGUEIRA}
 \newcommand{\secaoSemNumero}[2]{%
   \clearpage\phantomsection\addcontentsline{toc}{section}{#2}%
-  \section*{\centering #1}}
-\newcommand{\painel}[3]{%
+  \section*{#1}}
+\newcommand{\painel}[4][.78]{%
   \begingroup
   \setlength{\intextsep}{5pt}
   \captionsetup{skip=4pt}
   \begin{figure}[H]\setstretch{1}
-  \caption{Trajetória, viabilidade e condicionamento no TP #1}
-  \label{fig:tp#1}
-  \centering\includegraphics[width=.82\linewidth]{TP#1.png}\par
+  \caption{Trajetória, viabilidade e condicionamento no TP #2}
+  \label{fig:tp#2}
+  \centering\includegraphics[width=#1\linewidth]{TP#2.png}\par
   \fonte{Resultados dos experimentos computacionais (2026).}
-  \nota{#2}
+  \nota{#3}
   \end{figure}
   \begin{table}[H]\setstretch{1}
-  \caption{Resultados das partidas A e B no TP #1}
-  \label{tab:tp#1}
-  \centering\small
+  \caption{Resultados das partidas A e B no TP #2}
+  \label{tab:tp#2}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{.95}
   \begin{tabular}{@{}llrrrrrr@{}}
   \toprule
   Partida & Método & $k$/nit & $N_f$ & $f(x)$ & $r(x)$ & $\|\nabla_x L\|_2$ & $\max|\eta_i g_i|$\\
   \midrule
-  #3
+  #4
   \bottomrule
   \end{tabular}\par
   \fonte{Resultados dos experimentos computacionais (2026).}
@@ -116,7 +118,7 @@
 \begin{center}FORTALEZA\\2026\end{center}
 \clearpage
 
-\section*{\centering RESUMO}
+\section*{RESUMO}
 \noindent
 Este relatório compara a penalidade quadrática exterior e o Lagrangeano aumentado
 na resolução de quatro problemas de otimização restrita. A penalidade exterior
@@ -133,7 +135,7 @@ mesmo com resíduo de complementaridade elevado.
 \medskip\noindent\textbf{Palavras-chave:} otimização restrita; penalidade exterior;
 Lagrangeano aumentado; condicionamento; SLSQP.
 \clearpage
-\renewcommand{\contentsname}{\centering SUMÁRIO}
+\renewcommand{\contentsname}{SUMÁRIO}
 \tableofcontents
 \clearpage
 \pagestyle{fancy}
@@ -277,14 +279,13 @@ trajetórias gravadas e compara as derivadas analíticas com diferenças centrai
 
 \subsection{TP 3: restrições de igualdade}
 
-Substituir $x_1=x_2=t$ e $x_3=3-2t$ reduz o objetivo a
-$t^2+3(3-2t)^2$. O mínimo ocorre em $t=18/13$, $x_3=3/13$, com
-$f=27/13$. A Figura~\ref{fig:tp3} e a Tabela~\ref{tab:tp3}
-mostram que A começa viável e se afasta temporariamente da reta
-factível durante a penalização. O crescimento do peso aumenta a
-rigidez na direção normal.
+Com $x_1=x_2=t$ e $x_3=3-2t$, o objetivo reduz-se a
+$t^2+3(3-2t)^2$. O mínimo tem $t=18/13$, $x_3=3/13$ e $f=27/13$.
+A Figura~\ref{fig:tp3} mostra o afastamento temporário da reta factível
+a partir de A e o aumento da rigidez na direção normal.
+A Tabela~\ref{tab:tp3} resume as cinco configurações.
 
-\painel{3}{A projeção G.1 usa o corte \(x_3=3/13\).}{\linhasTPTres}
+\painel[.72]{3}{A projeção G.1 usa o corte \(x_3=3/13\).}{\linhasTPTres}
 
 \clearpage
 \subsection{TP 14: desigualdades e singularidade do objetivo}
